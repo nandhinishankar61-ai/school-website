@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>St. Philomena's Girls Higher Secondary School</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>St. Philomena's School</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#comments">Comments</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>Welcome to St. Philomena's Girls Higher Secondary School</h1>
+
+            <p>
+                Education is the key to success and knowledge is the power
+                that helps us build a better future.
+            </p>
+
+            <button onclick="showWelcome()">
+                Welcome
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about">
+
+        <h2 class="section-title">About Our School</h2>
+
+        <div class="about-box">
+
+            <p>
+                St. Philomena's Girls Higher Secondary School is committed
+                to providing quality education and developing students'
+                knowledge, skills, confidence and character.
+            </p>
+
+            <p>
+                Our school provides a friendly and safe learning environment
+                where every student is encouraged to achieve their goals.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Facilities Section -->
+    <section id="facilities">
+
+        <h2 class="section-title">Our Facilities</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📚 Library</h3>
+                <p>
+                    A well-equipped library with books and learning resources.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💻 Computer Lab</h3>
+                <p>
+                    Modern computer facilities for digital learning.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🔬 Science Lab</h3>
+                <p>
+                    Practical learning through well-equipped laboratories.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏃 Sports</h3>
+                <p>
+                    Sports activities to encourage health and teamwork.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Registration Section -->
+    <section id="register">
+
+        <h2 class="section-title">Student Registration</h2>
+
+        <form id="registrationForm">
+
+            <input
+                type="text"
+                id="firstName"
+                placeholder="First Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="lastName"
+                placeholder="Last Name"
+                required
+            >
+
+            <input
+                type="date"
+                id="dob"
+                required
+            >
+
+            <textarea
+                id="address"
+                placeholder="Enter Address"
+                required
+            ></textarea>
+
+
+            <div class="gender">
+
+                <label>Gender:</label>
+
+                <input
+                    type="radio"
+                    name="gender"
+                    value="Female"
+                    required
+                > Female
+
+                <input
+                    type="radio"
+                    name="gender"
+                    value="Male"
+                > Male
+
+            </div>
+
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                required
+            >
+
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Phone Number"
+                pattern="[0-9]{10}"
+                required
+            >
+
+
+            <select id="department" required>
+
+                <option value="">
+                    Select Department
+                </option>
+
+                <option value="Computer Science">
+                    Computer Science
+                </option>
+
+                <option value="Commerce">
+                    Commerce
+                </option>
+
+                <option value="Science">
+                    Science
+                </option>
+
+                <option value="Arts">
+                    Arts
+                </option>
+
+            </select>
+
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Register
+                </button>
+
+                <button
+                    type="reset"
+                    class="cancel"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <p id="successMessage"></p>
+
+    </section>
+
+
+    <!-- Comments Section -->
+    <section id="comments">
+
+        <h2 class="section-title">
+            Comments & Feedback
+        </h2>
+
+
+        <form id="commentForm">
+
+            <input
+                type="text"
+                id="commentName"
+                placeholder="Your Name"
+                required
+            >
+
+
+            <textarea
+                id="commentText"
+                placeholder="Write your comment..."
+                required
+            ></textarea>
+
+
+            <button type="submit">
+                Submit Comment
+            </button>
+
+        </form>
+
+
+        <div id="commentList"></div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>
+            St. Philomena's Girls Higher Secondary School
+        </h3>
+
+        <p>
+            © 2026 All Rights Reserved
+        </p>
+
+        <p>
+            Contact: school@example.com |
+            Phone: 9876543210
+        </p>
+
+    </footer>
+
+
+    <!-- Firebase Realtime Database -->
+
+    <script type="module">
+
+        import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+
+        import {
+            getDatabase,
+            ref,
+            push,
+            set,
+            onValue
+        }
+        from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyDBduhJF_dLkwUxppq7cx7r8qXqtxVHYqk",
+
+            authDomain: "school-website-dcd89.firebaseapp.com",
+
+            databaseURL:
+            "https://school-website-dcd89-default-rtdb.firebaseio.com",
+
+            projectId: "school-website-dcd89",
+
+            storageBucket:
+            "school-website-dcd89.firebasestorage.app",
+
+            messagingSenderId: "1069681795487",
+
+            appId:
+            "1:1069681795487:web:6779159fd8c424320dddaa",
+
+            measurementId: "G-HNCVJ5N8YX"
+
+        };
+
+
+        const app =
+            initializeApp(firebaseConfig);
+
+
+        const db =
+            getDatabase(app);
+
+
+        window.firebaseDB = db;
+
+        window.firebaseRef = ref;
+
+        window.firebasePush = push;
+
+        window.firebaseSet = set;
+
+        window.firebaseOnValue = onValue;
+
+    </script>
+
+
+    <!-- Main JavaScript -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
